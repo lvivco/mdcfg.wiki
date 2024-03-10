@@ -3,11 +3,12 @@ The MDC (Multidimensional Configurations) library is designed to help developers
 
 ## Key Features
 * Different Sources of Configuration:
-  * [Builder](https://github.com/lvivco/mdcfg/wiki/Initialization#initialize-configuration-source): Supports different method of initialization
+  * [Builder](https://github.com/lvivco/mdcfg/wiki/Initialization#initialize-configuration-source): Support different method of initialization
   * [Hooks](https://github.com/lvivco/mdcfg/wiki/Initialization#hooks): Customizable methods to modify or process configuration values.
   * [Multi file source](https://github.com/lvivco/mdcfg/wiki/Initialization#multi-file-source): Capability to load configuration from multiple files.
   * [Auto-reloads](https://github.com/lvivco/mdcfg/wiki/Initialization#automatic-configuration-update): Automatic updating of configuration upon changes.
 * Multidimensional Configuration:
+  * [Selectors](https://github.com/lvivco/mdcfg/wiki/Configuration#multidimensional-configuration): Configure different values that depends on context provided
   * [Nested Properties](https://github.com/lvivco/mdcfg/wiki/Configuration#nested-properties): Support for organizing configuration in nested structures.
   * [Numeric and Range Selectors](https://github.com/lvivco/mdcfg/wiki/Configuration#numeric-and-range-selectors): Ability to select configurations based on numeric values or ranges.
   * [Multi-Value Selectors](https://github.com/lvivco/mdcfg/wiki/Configuration#multi-value-selectors): Support for configurations with multiple values.
