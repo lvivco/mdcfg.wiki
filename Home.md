@@ -3,6 +3,7 @@ The MDC (Multidimensional Configurations) library is designed to help developers
 
 ## Key Features
 * Different Sources of Configuration:
+  * [Builder](https://github.com/lvivco/mdcfg/wiki/Initialization#initialize-configuration-source): Supports different method of initialization
   * [Hooks](https://github.com/lvivco/mdcfg/wiki/Initialization#hooks): Customizable methods to modify or process configuration values.
   * [Multi file source](https://github.com/lvivco/mdcfg/wiki/Initialization#multi-file-source): Capability to load configuration from multiple files.
   * [Auto-reloads](https://github.com/lvivco/mdcfg/wiki/Initialization#automatic-configuration-update): Automatic updating of configuration upon changes.
