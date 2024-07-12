@@ -1,18 +1,17 @@
 ## Initialize configuration source
-You can use yaml or json as configuration source.
+You can use YAML or JSON as a configuration source.
 #### **`Main.java`**
 ``` java
 MdcProvider providerYaml = MdcBuilder.withYaml(YAML_PATH).build();
 MdcProvider providerJson = MdcBuilder.withJson(JSON_PATH).build();
 ```
-In the future we plan to add support for additional types of configuration sources, such as XML or HOCON formats, to provide more flexibility in managing application configurations.
+In the future, we plan to support other configuration sources, such as XML or HOCON formats, to make application configurations more flexible.
 
-## Hooks
-Config builder allows you to use hooks to modify or process configuration values before they are returned by the library. This can be useful for tasks such as decrypting secret keys or transforming values based on certain conditions.
-Example:
+## Apply hooks
+Hooks are functions called at specific points in a process to modify or process the values while reading properties from a configuration file. The configuration builder allows you to add multiple hooks, including hooks based on a pattern, to modify or process configuration values before they are returned by the library. This can be useful for tasks such as decrypting secret keys or transforming values based on certain conditions.
 
 ### Decrypting AWS Secret Key
-Hooks are functions that are called when reading properties from the configuration file, allowing you to modify or process the values. Builder allows you to add multiple hooks and also add hooks based on a pattern. For example:
+
 #### **`Main.java`**
 ``` java
 MdcProvider provider = MdcBuilder.withYaml(YAML_PATH)
