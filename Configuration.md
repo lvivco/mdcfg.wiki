@@ -1,16 +1,13 @@
-## Multidimensional configuration
-Library enable you to define configuration values based on different dimensions or conditions, such as environment, platform, or any other business criteria relevant to your application. Here's how selectors work:
+## Define proper configuration values with selectors
+Selectors check the environment, platform, or other relevant conditions in which the application is running and establish proper configuration values. The library enables you to define configuration values with the selectors as follows:
 
-1. **Definition:** In your configuration file, you define configuration values within nested structures. Selectors are used to specify different values for different scenarios or dimensions.
+1. **Definition:** In your configuration file, provide the selectors for the configuration values within nested structures. Selectors are defined using the **'@'** symbol followed by the dimension or condition. For example, **'environment@development'**, **'platform@ios'**, **'region@us'**, etc.
 
-2. **Syntax:** Selectors are defined using the **'@'** symbol followed by the dimension or condition. For example, **'environment@development'**, **'platform@ios'**, **'region@us'**, etc.
+3. **Selection:** At run-time, the library evaluates the current application context and selects the appropriate value based on the provided selector.
 
-3. **Selection:** At runtime, the library evaluates the current context and selects the appropriate value based on the provided selector.
+4. **Priority:** If multiple selectors match the current context, the selector with the most specific match takes precedence using priority given from bottom to top (configurations lower down can override earlier ones). 
 
-4. **Priority:** If multiple selectors match the current context, the selector with the most specific match takes precedence using priority given from bottom to top. 
-
-5. **Fallback:** You can provide fallback values to handle cases where no selector matches the current context. This ensures that there's always a default value available, even if the specific conditions are not met.
-Example:
+5. **Fallback:** You can provide fallback values to handle cases where no selector matches the current context. This ensures that a default value is always available for not specified conditions.
 
 #### **`config.yaml`**
 ``` yaml
@@ -24,29 +21,21 @@ database:
       platform@ios: "dev-ios-connection"
       platform@android: "dev-android-connection"
 ```
-### Selectors Explained:
-1. **'any@' Selector:**
-   * Represents the default value when no specific selector matches.
-   * Example: **"default-connection"** for **'connection'**.
-2. **'environment@' Selector:**
-    * Specifies values based on environments (e.g., development or production).
-    * Example: **"prod-connection"** for **"production"** environment.
-3. **'platform@' Selector:**
-   * Allows specifying values based on platforms (e.g., Android or iOS).
-   * Example: **"dev-android-connection"** for **"android"** platform.
+The example above illustrates the following selectors:
+* **'any@' selector:** Represents the default value when no specific selector matches: **"default-connection"** for **'connection'**.
+* **'environment@' selector:** Specifies values based on environments (e.g. development or production): **"prod-connection"** for **"production"** environment.
+* **'platform@' selector:** Specifies values based on platforms (e.g., Android or iOS): **"dev-android-connection"** for **"android"** platform.
 
-
-### Example Scenario:
-#### Given context:
+Let us consider one more example. Providing we have the following context:
 
 * **"environment": "development"**
 * **"platform": "ios"**
 
 When retrieving **'connection'**, MDC follows these steps:
 
-1. Checks for a match for **"development"** environment and **"ios"** platform. Retrieves **"dev-ios-connection"** if found.
-2. If not, checks for a match only for **"development"**. Retrieves **"dev-connection"** if found.
-3. Falls back to **"default-connection"** if no match is found.
+1. Checks whether there is a match for **"development"** environment and **"ios"** platform. Retrieves **"dev-ios-connection"** if found.
+2. If no results, then it checks for a match only for **"development"**. Retrieves **"dev-connection"** if found.
+3. Falls back to **"default-connection"** if no success.
 
 ## Nested properties
 The MDC library supports nested properties in the configuration, allowing you to organize related settings under a common hierarchy.
