@@ -1,4 +1,4 @@
-## Initialize configuration from a single file
+## Initialize configuration source
 You can use YAML or JSON as the configuration source.
 #### **`Main.java`**
 ``` java
@@ -20,7 +20,7 @@ MdcProvider provider = MdcBuilder.withYaml(YAML_PATH)
         .build();
 ```
 
-## Initialize configuration from multiple files
+## Load configuration from multiple files
 Initialize configuration from the folder containing multiple configuration files. Subfolders are not supported.
 #### **`Main.java`**
 ``` java
