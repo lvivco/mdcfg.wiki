@@ -1,4 +1,4 @@
-## Define proper configuration values with selectors
+## Selectors
 Selectors check the environment, platform, or other relevant conditions in which the application is running and establish proper configuration values. The library enables you to define configuration values with the selectors as follows:
 
 1. **Definition:** In your configuration file, provide the selectors for the configuration values within nested structures. Selectors are defined using the **'@'** symbol followed by the dimension or condition. For example, **'environment@development'**, **'platform@ios'**, **'region@us'**, etc.
@@ -51,19 +51,19 @@ project:
     backend: "Java"
     database: "MongoDB"
 ```
-You can access nested properties using dot notation. For example, to retrieve the frontend framework:
+You can access nested properties using dot (.) notation. For example, to retrieve the front-end framework:
 #### **`Main.java`**
 ``` java
 String frontend = provider.getString(new MdcContext(), "project.stack.frontend");
 ```
 
 ## Numeric and range selectors
-Numeric and range selectors in the configuration allow for defining different values or behaviors based on numeric conditions. These selectors are useful for scenarios where certain actions or settings depend on specific numeric ranges.
+Numeric and range selectors in the configuration define different values or behaviors based on numeric conditions. These selectors provide a flexible way to define behavior or values based on numeric conditions, allowing for more dynamic and adaptable configurations.
 
-### Syntax
-- **Numeric Selector: 'selector@value'**: Selects the value based on the exact numeric value of the selector.
-- **Range Selector: 'selector@[start..end]'**: Selects the value for a range of values, including both the start and end values.
-- **Excluding Range Selector: 'selector@[!start..end]'**: Selects the value for a range of values, excluding the start value but including the end value.
+The numeric and range selectors are defined as follows: 
+- **Numeric selector: 'selector@value'**: Selects the value based on the exact numeric value of the selector.
+- **Range selector: 'selector@[start..end]'**: Selects the value for a range of values, including both the start and end values.
+- **Excluding range selector: 'selector@[!start..end]'**: Selects the value for a range of values, excluding the start value but including the end value.
 
 Example:
 
@@ -76,13 +76,11 @@ final_grade:
   score@[!70..80]: "B"
   score@[!80..100]: "A"
 ```
-These selectors provide a flexible way to define behavior or values based on numeric conditions, allowing for more dynamic and adaptable configurations.
 
-## Multi-Value selectors
-In configurations, selectors can represent lists of values. These selectors are denoted with an asterisk (*) after the selector name. This feature is useful for scenarios where certain properties depend on combinations of values.
-Example:
+## Multi-value selectors
+Multi-value selectors in the configuration represent lists of values. This is useful when certain properties depend on combinations of values, so a single selector might need to handle multiple inputs or ranges to match those values. The multi-value selectors are denoted with an asterisk (*) after the selector name.
 
-Imagine a configuration for a software product where the subscription type is based on the selected features:
+To illustrate practical implementation, let's consider the following configuration for a software product, where the subscription type is based on the selected features:
 #### **`config.yaml`**
 ``` yaml
 subscription:
@@ -91,17 +89,19 @@ subscription:
   features*@advanced-analytics: premium
   features*@multi-tenancy: ultra
 ```
-- Defines the default subscription level as "basic".
+
+The example above contains the following selectors:
+- **'any@' selector:** Defines the default subscription level as "basic".
 - **'features\*@[encryption, audit-logging]'**: Adds the "standard" subscription level if the "encryption" or "audit-logging" features are selected.
 - **'features\*@advanced-analytics'**: Upgrades the subscription level to "premium" if the "advanced-analytics" feature is selected.
 - **'features\*@multi-tenancy'**: Upgrades the subscription level to "ultra" if the "multi-tenancy" feature is selected.
-- 
+
+This configuration provides flexibility in defining subscription levels based on the selected features:
 #### **`Main.java`**
 ``` java
 MdcContext ctx = ContextBuilder.init().features(List.of("audit-logging")).build()
 String subscription = provider.getString(ctx, "subscription");
 ```
-This configuration provides flexibility in defining subscription levels based on the selected features.
 
 ## References in values
 This feature allows you to use the value of one key as part of the value of another key in the configuration file.
