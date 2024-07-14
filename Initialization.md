@@ -5,7 +5,7 @@ You can use YAML or JSON as the configuration source.
 MdcProvider providerYaml = MdcBuilder.withYaml(YAML_PATH).build();
 MdcProvider providerJson = MdcBuilder.withJson(JSON_PATH).build();
 ```
-We plan to support other configuration sources, such as XML or HOCON formats, to make application configurations more flexible.
+We plan to support other configuration sources, such as XML or HOCON formats, for more flexible managing of application configurations.
 
 ## Apply hooks
 Hooks are functions that modify or process values at specific points when reading configuration files. The config builder allows you to add multiple hooks, including hooks based on a pattern, to modify or process configuration values before the library returns them. This can be useful for tasks such as transforming values based on certain conditions or decrypting secret keys.
