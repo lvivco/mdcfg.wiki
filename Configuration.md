@@ -85,7 +85,7 @@ To illustrate practical implementation, let's consider the following configurati
 ``` yaml
 subscription:
   any@: basic
-  features*@[encryption, audit-logging]: standart
+  features*@[encryption, audit-logging]: standard
   features*@advanced-analytics: premium
   features*@multi-tenancy: ultra
 ```
@@ -104,10 +104,10 @@ String subscription = provider.getString(ctx, "subscription");
 ```
 
 ## References in values
-This feature allows you to use the value of one key as part of the value of another key in the configuration file.
-Example:
+References allow you to use the value of one key as the value of another key in the configuration file. This makes the configuration more flexible and adaptable to different contexts.
 
-Imagine a configuration for a software product where the subscription type is based on the selected features:
+In the following example, **theme-info** and **language-info** keys use the values of **theme** and **language** keys from the **settings** section:
+
 #### **`config.yaml`**
 ``` yaml
 settings:
@@ -119,7 +119,8 @@ labels:
   theme-info: "Current theme is ${settings.theme}"
   language-info: "Selected language is ${settings.language}"
 ```
-In this example, theme-info and language-info use the values of theme and language from the settings section, respectively, to form the complete text.
+This feature allows you to easily create dynamic messages and text strings using values from other keys in the configuration:
+
 #### **`Main.java`**
 ``` java
 String themeInfo = provider.getString(new MdcContext(), "labels.theme-info");
@@ -128,14 +129,11 @@ String themeInfo = provider.getString(new MdcContext(), "labels.theme-info");
 String languageInfo = provider.getString(new MdcContext(), "labels.language-info");
 // languageInfo = "Selected language is en"
 ```
-This feature allows you to easily create dynamic messages and text strings using values from other keys in the configuration.
 
 ## Aliases
-The MDC library includes a powerful feature for managing complex configurations using aliases. Aliases allow you to define shorthand names for configuration keys, making it easier to reference and maintain your configuration files.
+Aliases allow you to define shorthand names for configuration keys, making it easier to reference and maintain your configuration files.
 
-How to Use Aliases:
-
-Aliases are defined in the aliases section of your configuration file. Each alias maps a short, easy-to-remember name to a longer, more complex key. For example:
+Aliases are defined in the **aliases** section of your configuration file. Each alias maps a short, easy-to-remember name to a longer, more complex key. For example:
 #### **`config.yaml`**
 ``` yaml
 aliases:
@@ -147,4 +145,4 @@ storage-capacity:
   plan@us-standard: 500
   plan@us-premium: 1000    
 ```
-In this example, the alias **'region@US'** is defined to simplify the reference to subscription plans in the US region. By using aliases for the subscription plans (**'subscription@standard'** and **'subscription@premium'**), you can easily reference these storage capacities in your code.
+In the example above, the alias **'region@US'** is defined to simplify the reference to subscription plans in the US region. By using aliases for the subscription plans (**'subscription@standard'** and **'subscription@premium'**), you can easily reference these storage capacities in your code.
