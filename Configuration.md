@@ -26,6 +26,8 @@ The example above illustrates the following selectors:
 * **'environment@' selector:** Specifies values based on environments (e.g. development or production): **"prod-connection"** for **"production"** environment.
 * **'platform@' selector:** Specifies values based on platforms (e.g., Android or iOS): **"dev-android-connection"** for **"android"** platform.
 
+---
+
 Let us consider one more example. Providing we have the following context:
 
 * **"environment": "development"**
