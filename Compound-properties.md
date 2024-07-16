@@ -1,4 +1,4 @@
-## Overview
+## Compound properties overview
 The library allows for reading compound properties, which are represented as nested objects or maps. To read such properties, you need to read the top-level key.
 
 Example:
