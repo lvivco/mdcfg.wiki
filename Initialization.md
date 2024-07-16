@@ -7,10 +7,10 @@ MdcProvider providerJson = MdcBuilder.withJson(JSON_PATH).build();
 ```
 We plan to support other configuration sources, such as XML or HOCON formats, for more flexible managing of application configurations.
 
-## Apply hooks
-Hooks are functions that modify or process values at specific points when reading configuration files. The config builder allows you to add multiple hooks, including hooks based on a pattern, to modify or process configuration values before the library returns them. This can be useful for tasks such as transforming values based on certain conditions or decrypting secret keys.
+## Hooks
+Hooks are functions that modify or process values at specific points when reading configuration files. The configuration builder allows you to add multiple hooks, including hooks based on a pattern, to modify or process configuration values before the library returns them. This can be useful for tasks such as transforming values based on certain conditions or decrypting secret keys.
 
-### Decrypting AWS Secret Key
+The following example demonstrates how to decrypt AWS Secret Key:
 
 #### **`Main.java`**
 ``` java
@@ -20,14 +20,18 @@ MdcProvider provider = MdcBuilder.withYaml(YAML_PATH)
         .build();
 ```
 
-## Load configuration from multiple files
+## Multi file configuration source
 Initialize configuration from the folder containing multiple configuration files. Subfolders are not supported.
+
+Example: 
 #### **`Main.java`**
 ``` java
 MdcProvider provider = MdcBuilder.withYaml(CONFIG_FOLDER_PATH).build();
 ```
 Also, MDC allows you to include the contents of other configuration files within your main configuration file. This can be useful for organizing and reusing configuration values across multiple files.
-To include another configuration file, use the **'includes'** key and specify the path to the needed file. For example:
+To include another configuration file, use the **'includes'** key and specify the path to the needed file. 
+
+Example:
 #### **`config.yaml`**
 ``` yaml
 includes:
@@ -35,10 +39,12 @@ includes:
   aliases: aliases-conf.yaml
 ```
 
-## Enable automatic configuration update
+## Automatic configuration update
 MDC can automatically update the configuration when the source file changes. This can be useful when the configuration changes need to be applied without restarting the application.
 
 To enable automatic update, use the **'autoReload'** method when building the MdcProvider. You can specify the interval at which the configuration file should be checked for changes and provide a callback function to handle the configuration reload attempts.
+
+Example:
 
 #### **`Main.java`**
 ``` java
