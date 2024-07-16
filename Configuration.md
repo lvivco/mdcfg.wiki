@@ -9,6 +9,8 @@ Selectors check the environment, platform, or other relevant conditions in which
 
 5. **Fallback:** You can provide fallback values to handle cases where no selector matches the current context. This ensures that a default value is always available for not specified conditions.
 
+Example:
+
 #### **`config.yaml`**
 ``` yaml
 database:
@@ -41,6 +43,7 @@ When retrieving **'connection'**, MDC follows these steps:
 
 ## Nested properties
 The MDC library supports nested properties in the configuration, allowing you to organize related settings under a common hierarchy.
+
 Example:
 
 #### **`config.yaml`**
@@ -82,7 +85,7 @@ final_grade:
 ## Multi-value selectors
 Multi-value selectors in the configuration represent lists of values. This is useful when certain properties depend on combinations of values, so a single selector might need to handle multiple inputs or ranges to match those values. The multi-value selectors are denoted with an asterisk (*) after the selector name.
 
-To illustrate practical implementation, let's consider the following configuration for a software product, where the subscription type is based on the selected features:
+Let's consider the following configuration for a software product, where the subscription type is based on the selected features:
 #### **`config.yaml`**
 ``` yaml
 subscription:
@@ -135,7 +138,8 @@ String languageInfo = provider.getString(new MdcContext(), "labels.language-info
 ## Aliases
 Aliases allow you to define shorthand names for configuration keys, making it easier to reference and maintain your configuration files.
 
-Aliases are defined in the **aliases** section of your configuration file. Each alias maps a short, easy-to-remember name to a longer, more complex key. For example:
+Aliases are defined in the **aliases** section of your configuration file. Each alias maps a short, easy-to-remember name to a longer, more complex key. 
+Example:
 #### **`config.yaml`**
 ``` yaml
 aliases:
