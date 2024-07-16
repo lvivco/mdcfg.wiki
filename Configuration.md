@@ -139,6 +139,7 @@ String languageInfo = provider.getString(new MdcContext(), "labels.language-info
 Aliases allow you to define shorthand names for configuration keys, making it easier to reference and maintain your configuration files.
 
 Aliases are defined in the **aliases** section of your configuration file. Each alias maps a short, easy-to-remember name to a longer, more complex key. 
+
 Example:
 #### **`config.yaml`**
 ``` yaml
@@ -151,4 +152,4 @@ storage-capacity:
   plan@us-standard: 500
   plan@us-premium: 1000    
 ```
-In the example above, the alias **'region@US'** is defined to simplify the reference to subscription plans in the US region. By using aliases for the subscription plans (**'subscription@standard'** and **'subscription@premium'**), you can easily reference these storage capacities in your code.
+Here, the alias **'region@US'** is defined to simplify the reference to subscription plans in the US region. By using aliases for the subscription plans (**'subscription@standard'** and **'subscription@premium'**), you can easily reference these storage capacities in your code.
