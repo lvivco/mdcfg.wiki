@@ -15,7 +15,7 @@ appearance:
     text: "#fff"
     accent: "#ff0000"   
 ```
-This example illustrates settings for the **'appearance'** of an application, such as **'theme'**, **'font'**, and **'colors'**. All these settings are nested, allowing for a structured organization.
+This example illustrates settings for the **'appearance'** of an application, such as **'theme'**, **'font'**, and **'colors'**. All these settings are nested, which assures structured organization.
 
 ## Reading compound properties as a map
 The library supports reading compound properties as a map. This allows you to organize your settings in a structured manner.
@@ -51,10 +51,11 @@ ctx.put("theme", selectedTheme);
 
 Map<String, String> appSettings = provider.getCompoundMap(ctx, "app-settings");
 ```
-In this code, **'selectedTheme'** is first retrieved using **'getString'**, and then it is added to the context **'ctx'**. The **'getCompoundMap'** method is then used to read the **'app-settings'** property as a map.
+In this code, **'getString'** firsrtly retrieves **'selectedTheme'**. Then, it is added to the context **'ctx'**. After that, the **'getCompoundMap'** method reads the **'app-settings'** property as a map.
 
 ## Reading compound properties as JSON
 The library allows you to read compound properties as JSON strings using the **'getCompoundJSON'** method.
+
 Example:
 
 #### **`config.yaml`**
@@ -70,7 +71,7 @@ To read this configuration as a JSON string, you can use the following code:
 // Read the compound property as a JSON string
 String jsonString = provider.getCompoundJSON(new MdcContext(), "service");
 ```
-In this example, **'getCompoundJSON'** retrieves the compound property service as a following JSON string:
+**'getCompoundJSON'** retrieves the compound property service as the following JSON string:
 
 #### **`object.json`**
 ``` json
@@ -83,11 +84,11 @@ In this example, **'getCompoundJSON'** retrieves the compound property service a
 }
 ```
 
-## Reading properties as custom java objects
-The library provides functionality to read properties as custom Java objects. This feature is useful when you want to map complex configurations to Java objects for easier handling and manipulation.
+## Reading compound properties as custom java objects
+The library provides functionality to read properties as custom Java objects. This allows you to easily map database configuration properties to a Java object, making it easier to work with database configurations in your applications.
+
 Example:
 
-Consider the following database configuration:
 #### **`config.yaml`**
 ``` yaml
 database:
@@ -115,13 +116,12 @@ ctx.put("env", "prod");
 
 DatabaseConfig databaseConfig = provider.getCompoundObject(ctx, "database", DatabaseConfig.class);
 ```
-This feature allows you to easily map database configuration properties to a Java object, making it easier to work with database configurations in your applications.
 
 ## Reading list of custom java objects
 This feature enables reading an array of compound objects, which can be used as an example for configuring pipelines. Each object in the array represents a stage in the pipeline, allowing for a structured configuration of multi-stage processes. The pipeline configuration can be read into Java objects, providing a flexible and organized way to define complex processing pipelines.
+
 Example:
 
-Consider the following database configuration:
 #### **`config.yaml`**
 ``` yaml
 pipeline: ["${stage1}", "${stage1}", "${stage3}"]
@@ -139,7 +139,7 @@ stage3:
   format: "pdf"
   recipients: ["user1@example.com", "user2@example.com"]
 ```
-This configuration defines a pipeline with three stages. Each stage is represented as an object with specific settings. Here are the corresponding Java classes for each stage:
+This configuration defines a pipeline with three stages. Each stage is represented as the object with specific settings. Here are the corresponding Java classes for each stage:
 #### **`Stage1Config.java`**
 ``` java
 public class Stage1Config {
@@ -189,4 +189,4 @@ List<Object> pipeline = provider.getCompoundObjectListByClass(
     classResolver
 );
 ```
-This code uses a **'classResolver'** function to map each stage key to its corresponding Java class. The **'getCompoundObjectListByClass'** method reads the **'pipeline'** key from the configuration and returns a list of objects, each representing a stage in the pipeline.
+This code uses th **'classResolver'** function to map each stage key to its corresponding Java class. The **'getCompoundObjectListByClass'** method reads the **'pipeline'** key from the configuration and returns a list of objects, each representing a stage in the pipeline.
