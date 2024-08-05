@@ -136,9 +136,9 @@ String languageInfo = provider.getString(new MdcContext(), "labels.language-info
 ```
 
 ## Aliases
-Aliases allow you to define shorthand names for configuration keys, making it easier to reference and maintain your configuration files.
+Aliases allow you to define shorthand names for configuration keys, making it easier to reference and maintain configuration files.
 
-Aliases are defined in the **aliases** section of your configuration file. Each alias maps a short, easy-to-remember name to a longer, more complex key. 
+Aliases are defined in the **aliases** section of the configuration file. Each alias maps a short, easy-to-remember name to a longer, more complex key. 
 
 Example:
 #### **`config.yaml`**
@@ -153,3 +153,18 @@ storage-capacity:
   plan@us-premium: 1000    
 ```
 Here, the alias **'region@US'** is defined to simplify the reference to subscription plans in the US region. By using aliases for the subscription plans (**'subscription@standard'** and **'subscription@premium'**), you can easily reference these storage capacities in your code.
+
+## Case sensitivity for keys and selectors
+The MDC library recognizes and handles case sensitivity for keys and selectors to ensure the correct retrieval of configuration values. This enables data integrity and prevents configuration errors.
+
+Example:
+
+#### **`config.yaml`**
+``` yaml
+supported-languages:
+  any@: en
+  region@CA: en, fr
+  region@DE: de
+```
+
+The provided selector, **'region@ca'**, does not match the case of any specified selectors in the configuration. As a result, the library will return the default value specified under the **'@any'** selector, which is **en**.
