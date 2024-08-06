@@ -11,7 +11,7 @@ The Multidimensional Configurations (MDC) library is designed to manage complex 
 * Multidimensional configuration
   * [Selectors](https://github.com/lvivco/mdcfg/wiki/Configuration#multidimensional-configuration): Configure different values that depends on a provided context.
   * [Nested properties](https://github.com/lvivco/mdcfg/wiki/Configuration#nested-properties): Organize configuration in nested structures.
-  * [Numeric and Range Selectors](https://github.com/lvivco/mdcfg/wiki/Configuration#numeric-and-range-selectors): Select configurations based on numeric values or ranges.
+  * [Numeric and range selectors](https://github.com/lvivco/mdcfg/wiki/Configuration#numeric-and-range-selectors): Select configurations based on numeric values or ranges.
   * [Multi value selectors](https://github.com/lvivco/mdcfg/wiki/Configuration#multi-value-selectors): Handle configurations with multiple values.
   * [References in values](https://github.com/lvivco/mdcfg/wiki/Configuration#references-in-values): Refer to other configuration values within a value.
   * [Aliases](https://github.com/lvivco/mdcfg/wiki/Configuration#aliases): Simplify configuration reference through defined aliases.
