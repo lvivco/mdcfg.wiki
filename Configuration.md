@@ -9,9 +9,9 @@ Selectors check the environment, platform, or other relevant conditions in which
 
 5. **Fallback:** You can provide fallback values to handle cases where no selector matches the current context. This ensures that a default value is always available for not specified conditions.
 
-Example
+### Example 1
 
-#### **`config.yaml`**
+**`config.yaml`**
 ``` yaml
 database:
   type: "mysql"
@@ -28,14 +28,14 @@ The example above illustrates the following selectors:
 * **'environment@' selector:** Specifies values based on environments (e.g. development or production): **"prod-connection"** for **"production"** environment.
 * **'platform@' selector:** Specifies values based on platforms (e.g., Android or iOS): **"dev-android-connection"** for **"android"** platform.
 
----
+### Example 2
 
-Let us consider one more example. Providing we have the following context:
+Providing we have the following context:
 
 * **"environment": "development"**
 * **"platform": "ios"**
 
-When retrieving **'connection'**, MDC follows these steps:
+When retrieving **'connection'**, the MDC follows these steps:
 
 1. Checks whether there is a match for **"development"** environment and **"ios"** platform. Retrieves **"dev-ios-connection"** if found.
 2. If no results, then it checks for a match only for **"development"**. Retrieves **"dev-connection"** if found.
@@ -44,9 +44,9 @@ When retrieving **'connection'**, MDC follows these steps:
 ## Nested properties
 The MDC library supports nested properties in the configuration, allowing you to organize related settings under a common hierarchy.
 
-Example:
+### Example
 
-#### **`config.yaml`**
+**`config.yaml`**
 ``` yaml
 project:
   name: "Awesome Project"
@@ -57,7 +57,7 @@ project:
     database: "MongoDB"
 ```
 You can access nested properties using dot (.) notation. For example, to retrieve the front-end framework:
-#### **`Main.java`**
+**`Main.java`**
 ``` java
 String frontend = provider.getString(new MdcContext(), "project.stack.frontend");
 ```
@@ -70,9 +70,9 @@ The numeric and range selectors are defined as follows:
 - **Range selector: 'selector@[start..end]'**: Selects the value for a range of values, including both the start and end values.
 - **Excluding range selector: 'selector@[!start..end]'**: Selects the value for a range of values, excluding the start value but including the end value.
 
-Example:
+### Example
 
-#### **`config.yaml`**
+**`config.yaml`**
 ``` yaml
 final_grade:
   score@[..50]: "F"
@@ -85,8 +85,11 @@ final_grade:
 ## Multi-value selectors
 Multi-value selectors in the configuration represent lists of values. This is useful when certain properties depend on combinations of values, so a single selector might need to handle multiple inputs or ranges to match those values. The multi-value selectors are denoted with an asterisk (*) after the selector name.
 
+### Example
+
 Let's consider the following configuration for a software product, where the subscription type is based on the selected features:
-#### **`config.yaml`**
+
+**`config.yaml`**
 ``` yaml
 subscription:
   any@: basic
@@ -95,14 +98,15 @@ subscription:
   features*@multi-tenancy: ultra
 ```
 
-The example above contains the following selectors:
+This configuration contains the following selectors:
 - **'any@' selector:** Defines the default subscription level as "basic".
 - **'features\*@[encryption, audit-logging]'**: Adds the "standard" subscription level if the "encryption" or "audit-logging" features are selected.
 - **'features\*@advanced-analytics'**: Upgrades the subscription level to "premium" if the "advanced-analytics" feature is selected.
 - **'features\*@multi-tenancy'**: Upgrades the subscription level to "ultra" if the "multi-tenancy" feature is selected.
 
-This configuration provides flexibility in defining subscription levels based on the selected features:
-#### **`Main.java`**
+Such configuration provides flexibility in defining subscription levels based on the selected features:
+
+**`Main.java`**
 ``` java
 MdcContext ctx = ContextBuilder.init().features(List.of("audit-logging")).build()
 String subscription = provider.getString(ctx, "subscription");
@@ -111,9 +115,10 @@ String subscription = provider.getString(ctx, "subscription");
 ## References in values
 References allow you to use the value of one key as the value of another key in the configuration file. This makes the configuration more flexible and adaptable to different contexts.
 
-In the following example, **theme-info** and **language-info** keys use the values of **theme** and **language** keys from the **settings** section:
+### Example
+In this configuration, **theme-info** and **language-info** keys use the values of **theme** and **language** keys from the **settings** section:
 
-#### **`config.yaml`**
+**`config.yaml`**
 ``` yaml
 settings:
   theme: "dark"
@@ -126,7 +131,7 @@ labels:
 ```
 This feature allows you to easily create dynamic messages and text strings using values from other keys in the configuration:
 
-#### **`Main.java`**
+**`Main.java`**
 ``` java
 String themeInfo = provider.getString(new MdcContext(), "labels.theme-info");
 // themeInfo = "Current theme is dark"
@@ -140,8 +145,9 @@ Aliases allow you to define shorthand names for configuration keys, making it ea
 
 Aliases are defined in the **aliases** section of the configuration file. Each alias maps a short, easy-to-remember name to a longer, more complex key. 
 
-Example:
-#### **`config.yaml`**
+### Example
+
+**`config.yaml`**
 ``` yaml
 aliases:
   region@US:
@@ -157,9 +163,9 @@ Here, the alias **'region@US'** is defined to simplify the reference to subscrip
 ## Case sensitivity for keys and selectors
 The MDC library recognizes and handles case sensitivity for keys and selectors to ensure the correct retrieval of configuration values. This enables data integrity and prevents configuration errors.
 
-Example:
+### Example
 
-#### **`config.yaml`**
+**`config.yaml`**
 ``` yaml
 supported-languages:
   any@: en
