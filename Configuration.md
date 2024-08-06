@@ -9,7 +9,7 @@ Selectors check the environment, platform, or other relevant conditions in which
 
 5. **Fallback:** You can provide fallback values to handle cases where no selector matches the current context. This ensures that a default value is always available for not specified conditions.
 
-Example:
+Example
 
 #### **`config.yaml`**
 ``` yaml
