@@ -1,7 +1,7 @@
-## Overview
-The Multidimensional Configurations (MDC) library is designed to manage complex configurations in Java applications. It allows configurations to be organized in a structured manner, supporting multiple dimensions for environment-specific settings, feature toggles, and application modes. This enables developers to easily apply right configurations in a right context, leading to more efficient and flexible configuration management.
+## Library overview
+The Multidimensional Configurations (MDC) library is designed to manage complex configurations in Java applications. It allows configurations to be organized in a structured manner, supporting multiple dimensions for environment-specific settings, feature toggles, and application modes. This enables developers to easily apply the right configurations in the right context, leading to more efficient and flexible configuration management.
 
-## Key Features
+## Key features
 * Sources of configuration
   * [Builder](https://github.com/lvivco/mdcfg/wiki/Initialization#initialize-configuration-source): Initialize configuration source with different methods.
   * [Hooks](https://github.com/lvivco/mdcfg/wiki/Initialization#hooks): Modify or process configuration values while reading the configuration.
