@@ -41,6 +41,7 @@ When retrieving **'connection'**, the MDC follows these steps:
 2. If no results, then it checks for a match only for **"development"**. Retrieves **"dev-connection"** if found.
 3. Falls back to **"default-connection"** if no success.
 
+
 ## Multi-value selectors
 Multi-value selectors in the configuration represent lists of values. This is useful when certain properties depend on combinations of values, so a single selector might need to handle multiple inputs or ranges to match those values. The multi-value selectors are denoted with an asterisk (*) after the selector name.
 
@@ -107,6 +108,7 @@ project:
     database: "MongoDB"
 ```
 You can access nested properties using dot (.) notation. For example, to retrieve the front-end framework:
+
 **`Main.java`**
 ``` java
 String frontend = provider.getString(new MdcContext(), "project.stack.frontend");
@@ -143,7 +145,7 @@ String languageInfo = provider.getString(new MdcContext(), "labels.language-info
 ## Aliases
 Aliases allow you to define shorthand names for configuration keys, making it easier to reference and maintain configuration files.
 
-Aliases are defined in the **aliases** section of the configuration file. Each alias maps a short, easy-to-remember name to a longer, more complex key. 
+Aliases are defined in the **`aliases`** section of the configuration file. Each alias maps a short, easy-to-remember name to a longer, more complex key. 
 
 ### Example
 
