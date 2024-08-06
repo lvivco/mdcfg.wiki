@@ -41,47 +41,6 @@ When retrieving **'connection'**, the MDC follows these steps:
 2. If no results, then it checks for a match only for **"development"**. Retrieves **"dev-connection"** if found.
 3. Falls back to **"default-connection"** if no success.
 
-## Nested properties
-The MDC library supports nested properties in the configuration, allowing you to organize related settings under a common hierarchy.
-
-### Example
-
-**`config.yaml`**
-``` yaml
-project:
-  name: "Awesome Project"
-  type: "Web Application"
-  stack:
-    frontend: "React"
-    backend: "Java"
-    database: "MongoDB"
-```
-You can access nested properties using dot (.) notation. For example, to retrieve the front-end framework:
-**`Main.java`**
-``` java
-String frontend = provider.getString(new MdcContext(), "project.stack.frontend");
-```
-
-## Numeric and range selectors
-Numeric and range selectors in the configuration define different values or behaviors based on numeric conditions. These selectors provide a flexible way to define behavior or values based on numeric conditions, allowing for more dynamic and adaptable configurations.
-
-The numeric and range selectors are defined as follows: 
-- **Numeric selector: 'selector@value'**: Selects the value based on the exact numeric value of the selector.
-- **Range selector: 'selector@[start..end]'**: Selects the value for a range of values, including both the start and end values.
-- **Excluding range selector: 'selector@[!start..end]'**: Selects the value for a range of values, excluding the start value but including the end value.
-
-### Example
-
-**`config.yaml`**
-``` yaml
-final_grade:
-  score@[..50]: "F"
-  score@[!50..60]: "D"
-  score@[!60..70]: "C"
-  score@[!70..80]: "B"
-  score@[!80..100]: "A"
-```
-
 ## Multi-value selectors
 Multi-value selectors in the configuration represent lists of values. This is useful when certain properties depend on combinations of values, so a single selector might need to handle multiple inputs or ranges to match those values. The multi-value selectors are denoted with an asterisk (*) after the selector name.
 
@@ -110,6 +69,47 @@ Such configuration provides flexibility in defining subscription levels based on
 ``` java
 MdcContext ctx = ContextBuilder.init().features(List.of("audit-logging")).build()
 String subscription = provider.getString(ctx, "subscription");
+```
+
+## Numeric and range selectors
+Numeric and range selectors in the configuration define different values or behaviors based on numeric conditions. These selectors provide a flexible way to define behavior or values based on numeric conditions, allowing for more dynamic and adaptable configurations.
+
+The numeric and range selectors are defined as follows: 
+- **Numeric selector: 'selector@value'**: Selects the value based on the exact numeric value of the selector.
+- **Range selector: 'selector@[start..end]'**: Selects the value for a range of values, including both the start and end values.
+- **Excluding range selector: 'selector@[!start..end]'**: Selects the value for a range of values, excluding the start value but including the end value.
+
+### Example
+
+**`config.yaml`**
+``` yaml
+final_grade:
+  score@[..50]: "F"
+  score@[!50..60]: "D"
+  score@[!60..70]: "C"
+  score@[!70..80]: "B"
+  score@[!80..100]: "A"
+```
+
+## Nested properties
+The MDC library supports nested properties in the configuration, allowing you to organize related settings under a common hierarchy.
+
+### Example
+
+**`config.yaml`**
+``` yaml
+project:
+  name: "Awesome Project"
+  type: "Web Application"
+  stack:
+    frontend: "React"
+    backend: "Java"
+    database: "MongoDB"
+```
+You can access nested properties using dot (.) notation. For example, to retrieve the front-end framework:
+**`Main.java`**
+``` java
+String frontend = provider.getString(new MdcContext(), "project.stack.frontend");
 ```
 
 ## References in values
