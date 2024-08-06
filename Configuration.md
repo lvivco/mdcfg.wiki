@@ -1,7 +1,7 @@
 ## Selectors
 Selectors check the environment, platform, or other relevant conditions in which the application is running and establish proper configuration values. The library enables you to define configuration values with the selectors as follows:
 
-1. **Definition:** In your configuration file, provide the selectors for the configuration values within nested structures. Selectors are defined using the **'@'** symbol followed by the dimension or condition. For example, **'environment@development'**, **'platform@ios'**, **'region@us'**, etc.
+1. **Definition:** In your configuration file, provide the selectors for the configuration values within nested structures. Selectors are defined using the **@** symbol followed by the dimension or condition. For example, **`environment@development`**, **`platform@ios`**, **`region@us`**, etc.
 
 3. **Selection:** At run-time, the library evaluates the current application context and selects the appropriate value based on the provided selector.
 
@@ -91,6 +91,18 @@ final_grade:
   score@[!70..80]: "B"
   score@[!80..100]: "A"
 ```
+## Grouped selectors
+You can group several dimensions or conditions under one selector if they match the same configuration value. This allows for a more concise and elegant structure of the configuration. The priority for retrieving values is set from bottom to top.
+
+### Example
+**`config.yaml`**
+``` yaml
+database:
+  any@: "MySQL"
+  environment@[prod, stage]: "MongoDB"
+  environment@dev: "PostgreSQL"
+```
+In this example, both the **`prod`** and **`stage`** environments are assigned to the same database. Based on the provided context, the library will retrieve the value for the appropriate environment.
 
 ## Nested properties
 The MDC library supports nested properties in the configuration, allowing you to organize related settings under a common hierarchy.
