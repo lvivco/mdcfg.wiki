@@ -181,11 +181,9 @@ Here, the alias **'region@US'** is defined to simplify the reference to subscrip
 ## Case sensitivity for keys and selectors
 You can enable case sensitivity for keys and selectors to ensure a consistent case of retrieved configuration values. This may be helpful when case sensitivity is used to handle consistency across different platforms, configuration errors, security measurement, or data integrity. 
 
-### Example
-
 To enable case sensitivity, you can use the following code while initializing the library:
 
-**`Main.java`**
+### **`Main.java`**
 ``` java
 MdcProvider provider = MdcBuilder.withYaml(YAML_PATH).caseSensitive().build();
 ``` 
