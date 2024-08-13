@@ -1,5 +1,5 @@
 ## Selectors
-Selectors check the environment, platform, or other relevant conditions in which the application is running and establish proper configuration values. The library enables you to define configuration values with the selectors as follows:
+Selectors check the environment, platform, or other relevant conditions in which the application is running and establish proper configuration values. The library enables you to define configuration values with selectors as follows:
 
 1. **Definition:** In your configuration file, provide the selectors for the configuration values within nested structures. Selectors are defined using the **@** symbol followed by the dimension or condition. For example, **`environment@development`**, **`platform@ios`**, **`region@us`**, etc.
 
@@ -43,11 +43,11 @@ When retrieving **'connection'**, the MDC follows these steps:
 
 
 ## Multi-value selectors
-Multi-value selectors in the configuration represent lists of values. This is useful when certain properties depend on combinations of values, so a single selector might need to handle multiple inputs or ranges to match those values. The multi-value selectors are denoted with an asterisk (*) after the selector name.
+Multi-value selectors handle multiple inputs or ranges as an array in the specified context. This is useful when certain properties depend on combinations of values. In this case, the multi-value selector will retrieve the first-match value, using a priority given from bottom to top (configurations lower down can override earlier ones). The multi-value selectors are denoted with an asterisk (*) after the selector name.
 
 ### Example
 
-Let's consider the following configuration for a software product, where the subscription type is based on the selected features:
+Let's consider the following configuration, where the subscription type is based on the selected features:
 
 **`config.yaml`**
 ``` yaml
@@ -60,17 +60,18 @@ subscription:
 
 This configuration contains the following selectors:
 - **'any@' selector:** Defines the default subscription level as "basic".
-- **'features\*@[encryption, audit-logging]'**: Adds the "standard" subscription level if the "encryption" or "audit-logging" features are selected.
+- **'features\*@[encryption, audit-logging]'**: Defines the "standard" subscription level if either the "encryption" or "audit-logging" features are selected.
 - **'features\*@advanced-analytics'**: Upgrades the subscription level to "premium" if the "advanced-analytics" feature is selected.
 - **'features\*@multi-tenancy'**: Upgrades the subscription level to "ultra" if the "multi-tenancy" feature is selected.
 
-Such configuration provides flexibility in defining subscription levels based on the selected features:
+By defining the needed features in the context, you can easily retrieve the subscription level:
 
 **`Main.java`**
 ``` java
 MdcContext ctx = ContextBuilder.init().features(List.of("audit-logging")).build()
 String subscription = provider.getString(ctx, "subscription");
 ```
+Here, the context is initialized with the **'audit-logging'** feature. By checking the configuration, the library will return the **standard** subscription level.
 
 ## Numeric and range selectors
 Numeric and range selectors define values or behaviors based on numeric conditions, allowing for more dynamic and adaptable configurations.
