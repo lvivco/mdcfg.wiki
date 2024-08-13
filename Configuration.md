@@ -177,13 +177,3 @@ storage-capacity:
   plan@us-premium: 1000    
 ```
 Here, the alias **'region@US'** is defined to simplify the reference to subscription plans (**'subscription@standard'** and **'subscription@premium'**) in the US region. After defining the alias, you may just use **'region@US'** in the configuration files, making them more concise.   
-
-## Case sensitivity for keys and selectors
-You can enable case sensitivity for keys and selectors to ensure a consistent case of retrieved configuration values. This may be helpful when case sensitivity is used to handle consistency across different platforms, configuration errors, security measurement, or data integrity. 
-
-To enable case sensitivity, you can use the following code while initializing the library:
-
-#### **`Main.java`**
-``` java
-MdcProvider provider = MdcBuilder.withYaml(YAML_PATH).caseSensitive().build();
-``` 
