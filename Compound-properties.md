@@ -1,9 +1,9 @@
 ## Compound properties overview
 The library allows for reading compound properties, which are represented as nested objects or maps. To read such properties, you need to read the top-level key.
 
-Example:
+### Example
 
-#### **`config.yaml`**
+**`config.yaml`**
 ``` yaml
 appearance:
   theme: "dark"
@@ -17,11 +17,32 @@ appearance:
 ```
 This example illustrates settings for the **'appearance'** of an application, such as **'theme'**, **'font'**, and **'colors'**. All these settings are nested, which assures structured organization.
 
+## Reading properties as a map
+You can define a single property as a map in your configuration file for a more concise representation.
+
+### Example
+**`config.yaml`**
+``` yaml
+software-versions:
+  version@software: |
+    Windows 10 : 2015
+    macOS Mojave : 2018
+    Ubuntu 20.04 : 2020
+    Fedora Linux 34 : 2021   
+```
+When reading this configuration, each new string entry will be treated as a key-value pair in the map:
+
+**`Main.java`**
+``` java
+MdcContext ctx = ContextBuilder.init().build();
+Map<String, String> softwareVersions = provider.getMap(ctx, "software-versions.version@software");
+``` 
+
 ## Reading compound properties as a map
 The library supports reading compound properties as a map. This allows you to organize your settings in a structured manner.
-Example:
 
-#### **`config.yaml`**
+### Example
+**`config.yaml`**
 ``` yaml
 app-settings:
   colors:
@@ -42,7 +63,8 @@ app-settings:
 selected-theme: "light"
 ```
 To read the **'app-settings'** as a map, you can use the following code:
-#### **`Main.java`**
+
+**`Main.java`**
 ``` java
 String selectedTheme = provider.getString(new MdcContext(), "selected-theme");
 
@@ -56,9 +78,9 @@ In this code, **'getString'** firsrtly retrieves **'selectedTheme'**. Then, it i
 ## Reading compound properties as JSON
 The library allows you to read compound properties as JSON strings using the **'getCompoundJSON'** method.
 
-Example:
+### Example
 
-#### **`config.yaml`**
+**`config.yaml`**
 ``` yaml
 service:
   name: "My service"
@@ -66,14 +88,15 @@ service:
   timeout: 5000
 ```
 To read this configuration as a JSON string, you can use the following code:
-#### **`Main.java`**
+
+**`Main.java`**
 ``` java
 // Read the compound property as a JSON string
 String jsonString = provider.getCompoundJSON(new MdcContext(), "service");
 ```
 **'getCompoundJSON'** retrieves the compound property service as the following JSON string:
 
-#### **`object.json`**
+**`object.json`**
 ``` json
 {
   "service": {
@@ -87,9 +110,9 @@ String jsonString = provider.getCompoundJSON(new MdcContext(), "service");
 ## Reading compound properties as custom java objects
 The library provides functionality to read properties as custom Java objects. This allows you to easily map database configuration properties to a Java object, making it easier to work with database configurations in your applications.
 
-Example:
+### Example
 
-#### **`config.yaml`**
+**`config.yaml`**
 ``` yaml
 database:
   url: 
@@ -103,13 +126,13 @@ database:
     env@prod: "prod_password"
 ```
 To represent this configuration in Java, you can create a **'DatabaseConfig'** POJO class:
-#### **`DatabaseConfig.java`**
+**`DatabaseConfig.java`**
 ``` java
 // Read the compound property as a JSON string
 String jsonString = provider.getCompoundJSON(new MdcContext(), "service");
 ```
 You can use the **'getCompoundObject'** method to read the database configuration properties as a **'DatabaseConfig'** object:
-#### **`Main.java`**
+**`Main.java`**
 ``` java
 MdcContext ctx = new MdcContext();
 ctx.put("env", "prod");
@@ -120,9 +143,9 @@ DatabaseConfig databaseConfig = provider.getCompoundObject(ctx, "database", Data
 ## Reading list of custom java objects
 This feature enables reading an array of compound objects, which can be used as an example for configuring pipelines. Each object in the array represents a stage in the pipeline, allowing for a structured configuration of multi-stage processes. The pipeline configuration can be read into Java objects, providing a flexible and organized way to define complex processing pipelines.
 
-Example:
+### Example
 
-#### **`config.yaml`**
+**`config.yaml`**
 ``` yaml
 pipeline: ["${stage1}", "${stage1}", "${stage3}"]
 stage1:
@@ -140,7 +163,8 @@ stage3:
   recipients: ["user1@example.com", "user2@example.com"]
 ```
 This configuration defines a pipeline with three stages. Each stage is represented as the object with specific settings. Here are the corresponding Java classes for each stage:
-#### **`Stage1Config.java`**
+
+**`Stage1Config.java`**
 ``` java
 public class Stage1Config {
     private String type;
@@ -151,7 +175,8 @@ public class Stage1Config {
     // Getters and setters
 }
 ```
-#### **`Stage2Config.java`**
+
+**`Stage2Config.java`**
 ``` java
 public class Stage2Config {
     private String type;
@@ -161,7 +186,8 @@ public class Stage2Config {
     // Getters and setters
 }
 ```
-#### **`Stage3Config.java`**
+
+**`Stage3Config.java`**
 ``` java
 public class Stage3Config {
     private String type;
@@ -172,7 +198,8 @@ public class Stage3Config {
 }
 ```
 To read this configuration into Java objects, you can use the following code:
-#### **`Main.java`**
+
+**`Main.java`**
 ``` java
 Function<String, Class<? extends Object>> classResolver = key -> {
     switch (key) {
