@@ -183,7 +183,7 @@ You can enable case sensitivity for keys and selectors to ensure a consistent ca
 
 To enable case sensitivity, you can use the following code while initializing the library:
 
-### **`Main.java`**
+#### **`Main.java`**
 ``` java
 MdcProvider provider = MdcBuilder.withYaml(YAML_PATH).caseSensitive().build();
 ``` 
