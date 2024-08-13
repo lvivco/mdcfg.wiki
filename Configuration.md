@@ -73,7 +73,7 @@ String subscription = provider.getString(ctx, "subscription");
 ```
 
 ## Numeric and range selectors
-Numeric and range selectors in the configuration define different values or behaviors based on numeric conditions. These selectors provide a flexible way to define behavior or values based on numeric conditions, allowing for more dynamic and adaptable configurations.
+Numeric and range selectors define values or behaviors based on numeric conditions, allowing for more dynamic and adaptable configurations.
 
 The numeric and range selectors are defined as follows: 
 - **Numeric selector: 'selector@value'**: Selects the value based on the exact numeric value of the selector.
@@ -91,6 +91,9 @@ final_grade:
   score@[!70..80]: "B"
   score@[!80..100]: "A"
 ```
+
+Depending on the provided numeric score, the library will return the final grade that matches the numeric range of the score.
+
 ## Grouped selectors
 You can group several dimensions or conditions under one selector if they match the same configuration value. This allows for a more concise and elegant structure of the configuration. The priority for retrieving values is set from bottom to top.
 
@@ -143,7 +146,7 @@ labels:
   theme-info: "Current theme is ${settings.theme}"
   language-info: "Selected language is ${settings.language}"
 ```
-This feature allows you to easily create dynamic messages and text strings using values from other keys in the configuration:
+Having that, you to easily create dynamic messages and text strings using values from other keys in the configuration:
 
 **`Main.java`**
 ``` java
@@ -155,7 +158,7 @@ String languageInfo = provider.getString(new MdcContext(), "labels.language-info
 ```
 
 ## Aliases
-Aliases allow you to define shorthand names for configuration keys, making it easier to reference and maintain configuration files.
+Aliases allow you to define shortened names for keys or selector combinations, making it easier to reference and maintain configuration files.
 
 Aliases are defined in the **`aliases`** section of the configuration file. Each alias maps a short, easy-to-remember name to a longer, more complex key. 
 
@@ -172,19 +175,11 @@ storage-capacity:
   plan@us-standard: 500
   plan@us-premium: 1000    
 ```
-Here, the alias **'region@US'** is defined to simplify the reference to subscription plans in the US region. By using aliases for the subscription plans (**'subscription@standard'** and **'subscription@premium'**), you can easily reference these storage capacities in your code.
+Here, the alias **'region@US'** is defined to simplify the reference to subscription plans (**'subscription@standard'** and **'subscription@premium'**) in the US region. After defining the alias, you may just use **'region@US'** in the configuration files, making them more concise.   
 
 ## Case sensitivity for keys and selectors
-The MDC library recognizes and handles case sensitivity for keys and selectors to ensure the correct retrieval of configuration values. This enables data integrity and prevents configuration errors.
+You can enable case sensitivity for keys and selectors to ensure a consistent case of retrieved configuration values. This may be helpful when case sensitivity is used to handle consistency across different platforms, configuration errors, security measurement, or data integrity. 
 
 ### Example
 
-**`config.yaml`**
-``` yaml
-supported-languages:
-  any@: en
-  region@CA: en, fr
-  region@DE: de
-```
-
-The provided selector, **'region@ca'**, does not match the case of any specified selectors in the configuration. As a result, the library will return the default value specified under the **'@any'** selector, which is **en**.
+To enable case sensitivity, you can use the following code:
