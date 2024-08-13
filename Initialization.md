@@ -59,3 +59,13 @@ MdcProvider provider = MdcBuilder.withYaml("path/to/config.yaml")
                         .build())
                 .build();
 ```
+
+## Case sensitivity
+You can enable case sensitivity for keys and selectors to ensure a consistent case of retrieved configuration values. This may be helpful when case sensitivity is used to handle consistency across different platforms, configuration errors, security measurement, or data integrity. 
+
+To enable case sensitivity, you can use the **'caseSensitive'** method when building the MdcProvider. 
+
+#### **`Main.java`**
+``` java
+MdcProvider provider = MdcBuilder.withYaml(YAML_PATH).caseSensitive().build();
+``` 
