@@ -1,7 +1,7 @@
 ## Overview
 
 
-## Set up project environment
+## 1. Set up project environment
 Before integrating the MDC library into our project, let’s do some initial setup. For our web application, we’ll be using Maven as a project management tool. If you haven't downloaded it yet, you can install it from [Maven's official website](https://maven.apache.org/).
 
 Then, you’ll have to create a Maven project and install basic Spring libraries to generate a basic Spring project.
@@ -35,7 +35,7 @@ To ensure the correct work of the library, let's install Apache Commons and Lomb
 ```
 We have officially prepared our environment for future application.
 
-## Add a web controller
+## 2. Add a web controller
 Our future web application needs a RESTful webserver to handle web requests. So, let’s it:
 **`Main.java`**
 ``` java
@@ -57,7 +57,7 @@ Your current output should be:
 ```console
 Hello world
 ```
-## Integrate the MDC library and create the application (1st iteration)
+## 3. Integrate the MDC library and create the application (1st iteration)
 Firstly, let's set up our web controller in the configuration of our future application. For this, we need to create a simple YAML config:
 
 **`config.yaml`**
